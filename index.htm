@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Linear Polynomials — Ganita Manjari Grade 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #0e8a8a;
+  --mint: #0d7a7a;
+  --coral: #1a5276;
+  --amber: #148f8f;
+  --violet: #0b6b7a;
+  --indigo: #1a7a8a;
+  --bg: #eaf6f6;
+  --card: #ffffff;
+  --text: #0d3b4a;
+  --subtext: #2c6b7a;
+  --border: #b2dfdf;
+  --shadow: 0 8px 32px rgba(14,138,138,0.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(14,138,138,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(13,122,122,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(26,122,138,0.07) 0%, transparent 70%),
+    linear-gradient(160deg, #eaf6f6 0%, #d0eeee 50%, #e0f5f5 100%);
+  animation: bgPulse 12s ease-in-out infinite alternate;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background-image:
+    radial-gradient(circle 2px at 20% 30%, rgba(14,138,138,0.25) 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 70% 20%, rgba(13,122,122,0.2) 0%, transparent 100%),
+    radial-gradient(circle 2px at 40% 70%, rgba(26,122,138,0.2) 0%, transparent 100%),
+    radial-gradient(circle 1px at 85% 60%, rgba(14,138,138,0.15) 0%, transparent 100%),
+    radial-gradient(circle 2.5px at 15% 80%, rgba(13,122,122,0.18) 0%, transparent 100%);
+  background-size: 300px 300px, 250px 250px, 400px 400px, 200px 200px, 350px 350px;
+  animation: particleFloat 20s linear infinite;
+}
+@keyframes bgPulse {
+  0%   { opacity: 1; transform: scale(1); }
+  50%  { opacity: 0.85; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes particleFloat {
+  0%   { background-position: 0px 0px, 50px 100px, 100px 0px, 0px 50px, 200px 200px; }
+  100% { background-position: 300px 300px, 350px 400px, 500px 400px, 200px 250px, 550px 550px; }
+}
+
+/* Floating math symbols */
+.bg-symbol {
+  position: fixed; font-size: 1.4rem; opacity: 0.06;
+  color: var(--sky); pointer-events: none; user-select: none; z-index: 0;
+  font-family: 'Fredoka One', cursive; font-weight: 900;
+  animation: symbolFloat 15s ease-in-out infinite;
+}
+@keyframes symbolFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.06; }
+  33%      { transform: translateY(-40px) rotate(10deg); opacity: 0.10; }
+  66%      { transform: translateY(20px) rotate(-8deg); opacity: 0.04; }
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(135deg, #0d5f6e 0%, #0e8a8a 50%, #1a7a8a 100%);
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px 20px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  animation: bgSlide 20s linear infinite;
+}
+/* Orbiting circles in hero */
+.hero-orb {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  animation: orbFloat 10s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-orb:nth-child(1){ width:320px;height:320px;top:-100px;left:-100px;animation-delay:0s; }
+.hero-orb:nth-child(2){ width:200px;height:200px;bottom:-60px;right:-60px;animation-delay:3s; }
+.hero-orb:nth-child(3){ width:120px;height:120px;top:30%;right:8%;animation-delay:6s; }
+@keyframes orbFloat {
+  0%,100%{ transform: scale(1) translateY(0); }
+  50%    { transform: scale(1.08) translateY(-18px); }
+}
+@keyframes bgSlide { from { background-position: 0 0; } to { background-position: 60px 60px; } }
+.hero-badge {
+  background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4);
+  color: #fff; padding: 6px 20px; border-radius: 999px; font-size: 0.85rem;
+  font-weight: 700; letter-spacing: 2px; margin-bottom: 20px; backdrop-filter: blur(10px);
+  animation: fadeDown 0.8s ease;
+}
+.hero h1 {
+  font-family: 'Fredoka One', cursive; font-size: clamp(2.5rem, 7vw, 5rem);
+  color: #fff; line-height: 1.1; margin-bottom: 16px;
+  animation: fadeDown 1s ease 0.2s both;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.hero p {
+  color: rgba(255,255,255,0.9); font-size: clamp(1rem, 2.5vw, 1.3rem);
+  max-width: 600px; margin: 0 auto 32px; animation: fadeDown 1s ease 0.4s both;
+}
+.hero-cards {
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 1s ease 0.6s both;
+}
+.hero-card {
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.3); border-radius: 20px;
+  padding: 16px 24px; color: #fff; text-align: center; min-width: 120px;
+  transition: transform 0.3s, background 0.3s;
+}
+.hero-card:hover { transform: translateY(-6px) scale(1.05); background: rgba(255,255,255,0.25); }
+.hero-card .icon { font-size: 2rem; margin-bottom: 6px; }
+.hero-card span { font-size: 0.85rem; font-weight: 700; display: block; }
+.floating {
+  position: absolute; font-size: clamp(1.5rem, 4vw, 3rem); opacity: 0.15;
+  animation: float 6s ease-in-out infinite;
+  user-select: none; pointer-events: none;
+}
+.floating:nth-child(5) { top: 10%; left: 5%; animation-delay: 0s; }
+.floating:nth-child(6) { top: 20%; right: 8%; animation-delay: 1s; }
+.floating:nth-child(7) { bottom: 15%; left: 10%; animation-delay: 2s; }
+.floating:nth-child(8) { bottom: 25%; right: 5%; animation-delay: 3s; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+@keyframes fadeDown { from { opacity:0; transform: translateY(-30px); } to { opacity:1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+
+/* ===== NAV ===== */
+.nav {
+  background: #fff; box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  position: sticky; top: 0; z-index: 100; overflow-x: auto;
+}
+.nav ul { display: flex; list-style: none; padding: 0 20px; white-space: nowrap; justify-content: center; }
+.nav ul li a {
+  display: block; padding: 16px 18px; color: var(--subtext);
+  font-weight: 700; font-size: 0.85rem; text-decoration: none;
+  border-bottom: 3px solid transparent; transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.nav ul li a:hover, .nav ul li a.active {
+  color: var(--sky); border-bottom-color: var(--sky);
+}
+
+/* ===== SECTIONS ===== */
+.section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.section-header {
+  text-align: center; margin-bottom: 60px;
+}
+.section-header .tag {
+  display: inline-block; padding: 5px 18px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.section-header h2 {
+  font-family: 'Fredoka One', cursive; font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.2; margin-bottom: 12px;
+}
+.section-header p { color: var(--subtext); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card); border-radius: 24px; padding: 32px;
+  box-shadow: var(--shadow); border: 2px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(14,138,138,0.18); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+
+/* ===== DEGREE TYPES ===== */
+.degree-card {
+  border-radius: 20px; padding: 28px; text-align: center; color: #fff;
+  position: relative; overflow: hidden; transition: transform 0.3s;
+}
+.degree-card::before {
+  content: attr(data-num); position: absolute; right: 12px; top: 8px;
+  font-size: 5rem; font-family: 'Fredoka One', cursive; opacity: 0.15; line-height: 1;
+}
+.degree-card:hover { transform: translateY(-6px) scale(1.03); }
+.degree-card .deg-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.degree-card h3 { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin-bottom: 6px; }
+.degree-card p { font-size: 0.9rem; opacity: 0.9; }
+.degree-card .example { background: rgba(0,0,0,0.2); border-radius: 10px; padding: 8px 14px; margin-top: 12px; font-family: monospace; font-size: 1rem; }
+.dc-0 { background: linear-gradient(135deg,#0e8a8a,#0d5f6e); }
+.dc-1 { background: linear-gradient(135deg,#1a7a8a,#0b6b7a); }
+.dc-2 { background: linear-gradient(135deg,#0d7a7a,#148f8f); }
+.dc-3 { background: linear-gradient(135deg,#0b4f6c,#0e8a8a); }
+
+/* ===== INTERACTIVE EVALUATOR ===== */
+.evaluator {
+  background: linear-gradient(135deg, #0d3b4a 0%, #0b4f6c 100%);
+  border-radius: 28px; padding: 40px; color: #fff;
+  position: relative; overflow: hidden; text-align: center;
+}
+.evaluator::after {
+  content: '';
+  position: absolute; top: -50%; right: -20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(14,138,138,0.25) 0%, transparent 70%);
+  border-radius: 50%; animation: orbFloat 8s ease-in-out infinite;
+}
+.evaluator h3 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 6px; }
+.evaluator p { color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+.poly-input {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; justify-content: center;
+}
+.poly-input input, .poly-input select {
+  background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2);
+  color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 1rem;
+  font-family: 'Nunito', sans-serif; outline: none; transition: border 0.2s;
+  flex: 1; min-width: 100px;
+}
+.poly-input input::placeholder { color: rgba(255,255,255,0.4); }
+.poly-input input:focus, .poly-input select:focus { border-color: var(--sky); }
+.poly-input select option { background: #0d3b4a; }
+.btn {
+  padding: 12px 28px; border-radius: 14px; border: none; font-size: 1rem;
+  font-weight: 800; font-family: 'Nunito', sans-serif; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: linear-gradient(135deg, var(--sky), var(--indigo)); color: #fff; box-shadow: 0 4px 20px rgba(14,138,138,0.4); }
+.btn-success { background: linear-gradient(135deg, var(--mint), #0e8a8a); color: #fff; }
+.btn-amber { background: linear-gradient(135deg, var(--amber), var(--coral)); color: #fff; }
+.result-box {
+  background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 18px; padding: 24px; margin-top: 16px; min-height: 80px;
+  font-size: 1.3rem; font-family: 'Fredoka One', cursive;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.4s;
+}
+.result-box.show { background: rgba(14,138,138,0.25); border-color: var(--mint); }
+
+/* ===== MACHINE ===== */
+.machine-container {
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  flex-wrap: wrap; padding: 20px 0;
+}
+.machine-io { text-align: center; font-size: 1.1rem; font-weight: 700; }
+.machine-io .io-label { color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; }
+.machine-io .io-value {
+  background: rgba(255,255,255,0.12); border: 3px solid rgba(255,255,255,0.2); border-radius: 16px;
+  padding: 16px 24px; font-size: 1.6rem; font-family: 'Fredoka One', cursive;
+  min-width: 100px; transition: all 0.4s; color: #fff;
+}
+.machine-io .io-value.highlight { border-color: var(--mint); color: var(--mint); background: rgba(13,122,122,0.2); }
+.machine-box {
+  background: linear-gradient(135deg, #0e8a8a, #0d5f6e);
+  border-radius: 20px; padding: 28px 24px; text-align: center; color: #fff;
+  min-width: 160px; box-shadow: 0 8px 32px rgba(14,138,138,0.4);
+  position: relative;
+}
+.machine-box .gear { font-size: 2.5rem; animation: spin 4s linear infinite; display: inline-block; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.machine-box .formula { font-family: 'Fredoka One', cursive; font-size: 1.3rem; margin-top: 8px; color: #a5f3f3; }
+.arrow-anim { font-size: 2rem; color: #a5f3f3; animation: pulse 1.5s ease infinite; }
+@keyframes pulse { 0%,100% { transform: scaleX(1); opacity:1; } 50% { transform: scaleX(1.2); opacity:0.7; } }
+
+/* ===== CANVAS GRAPH ===== */
+.graph-container { position: relative; }
+.graph-container canvas {
+  border-radius: 16px; background: #fff;
+  box-shadow: var(--shadow); border: 2px solid var(--border);
+  display: block; max-width: 100%;
+}
+.graph-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; justify-content: center; }
+.color-btn {
+  padding: 8px 18px; border-radius: 10px; border: 3px solid transparent;
+  font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+}
+.color-btn.active { border-color: #1e293b; transform: scale(1.08); }
+
+/* ===== REAL LIFE APPS ===== */
+.app-card {
+  border-radius: 24px; overflow: hidden; transition: transform 0.3s;
+  box-shadow: var(--shadow); text-align: center;
+}
+.app-card:hover { transform: translateY(-6px); }
+.app-card .app-img {
+  height: 160px; display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; position: relative;
+}
+.app-card .app-body { background: #fff; padding: 20px; }
+.app-card .app-body h4 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 6px; }
+.app-card .app-body p { color: var(--subtext); font-size: 0.9rem; line-height: 1.5; }
+.app-card .formula-tag {
+  display: inline-block; background: #d0f0f0; color: var(--sky);
+  border: 2px solid #80cccc; border-radius: 8px; padding: 4px 12px;
+  font-family: monospace; font-size: 0.85rem; font-weight: 700; margin-top: 10px;
+}
+
+/* ===== REAL LIFE SIMULATORS ===== */
+.simulator {
+  background: #fff; border-radius: 24px; padding: 28px;
+  box-shadow: var(--shadow); border: 2px solid var(--border); text-align: center;
+}
+.simulator h4 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; margin-bottom: 4px; }
+.simulator .sim-subtitle { color: var(--subtext); font-size: 0.9rem; margin-bottom: 20px; }
+.range-group { margin-bottom: 16px; }
+.range-group label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+.range-group label span { color: var(--sky); font-family: 'Fredoka One', cursive; font-size: 1.1rem; }
+input[type="range"] { width: 100%; accent-color: var(--sky); height: 6px; border-radius: 3px; }
+.sim-result {
+  background: linear-gradient(135deg, var(--sky), var(--indigo));
+  color: #fff; border-radius: 16px; padding: 20px; text-align: center; margin-top: 16px;
+}
+.sim-result .sim-val { font-family: 'Fredoka One', cursive; font-size: 2.5rem; }
+.sim-result .sim-label { font-size: 0.85rem; opacity: 0.85; }
+
+/* ===== QUIZ ===== */
+.quiz-card { background: #fff; border-radius: 24px; padding: 32px; box-shadow: var(--shadow); }
+.quiz-q { font-weight: 800; font-size: 1.1rem; margin-bottom: 20px; line-height: 1.5; text-align: center; }
+.quiz-q .qnum { color: var(--sky); font-family: 'Fredoka One', cursive; font-size: 1.4rem; }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-opt {
+  padding: 14px 18px; border-radius: 14px; border: 2.5px solid var(--border);
+  background: #f8fafc; cursor: pointer; font-weight: 700; font-size: 0.95rem;
+  transition: all 0.25s; text-align: center;
+}
+.quiz-opt:hover { border-color: var(--sky); background: #d0f0f0; }
+.quiz-opt.correct { border-color: var(--mint); background: #c8eeee; color: var(--mint); }
+.quiz-opt.wrong { border-color: var(--coral); background: #b8dde8; color: var(--coral); }
+.quiz-feedback { margin-top: 16px; padding: 14px 18px; border-radius: 14px; font-weight: 700; display: none; text-align: center; }
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: #c8eeee; color: var(--mint); }
+.quiz-feedback.no { background: #b8dde8; color: var(--coral); }
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.quiz-progress { font-weight: 700; color: var(--subtext); font-size: 0.9rem; }
+.quiz-bar { background: var(--border); border-radius: 999px; height: 8px; margin-bottom: 24px; overflow: hidden; }
+.quiz-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--violet)); border-radius: 999px; transition: width 0.5s; }
+.score-badge {
+  background: linear-gradient(135deg, var(--mint), var(--sky));
+  color: #fff; padding: 20px 32px; border-radius: 20px; text-align: center;
+  font-family: 'Fredoka One', cursive; font-size: 2rem; margin-top: 20px;
+}
+
+/* ===== LINEAR PATTERN VIZ ===== */
+.tiles-grid { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; justify-content: center; }
+.stage-viz { text-align: center; }
+.stage-viz .stage-label { font-weight: 800; font-size: 0.8rem; color: var(--subtext); margin-top: 8px; }
+.tile-col { display: flex; flex-direction: column; gap: 3px; }
+.tile { width: 28px; height: 28px; border-radius: 6px; border: 2px solid rgba(0,0,0,0.1); transition: all 0.4s; }
+.tile-new { animation: popIn 0.4s ease; }
+@keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ===== INFO BOXES ===== */
+.info-box {
+  border-radius: 18px; padding: 24px 28px; margin: 20px 0;
+  display: flex; gap: 18px; align-items: center; text-align: left;
+}
+.info-box .icon { font-size: 2rem; flex-shrink: 0; }
+.info-box .content h4 { font-weight: 800; margin-bottom: 4px; }
+.info-box .content p { font-size: 0.95rem; line-height: 1.6; }
+.info-sky    { background: #d0f0f0; border-left: 5px solid var(--sky); }
+.info-mint   { background: #c8eeee; border-left: 5px solid var(--mint); }
+.info-amber  { background: #d0eef0; border-left: 5px solid var(--amber); }
+.info-violet { background: #c5e8ec; border-left: 5px solid var(--violet); }
+.info-coral  { background: #b8dde8; border-left: 5px solid var(--coral); }
+
+/* ===== SUMMARY TABLE ===== */
+table { width: 100%; border-collapse: collapse; border-radius: 16px; overflow: hidden; }
+thead { background: linear-gradient(135deg, var(--sky), var(--indigo)); color: #fff; }
+thead th { padding: 14px 18px; font-weight: 800; text-align: center; font-size: 0.95rem; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+tbody tr:hover { background: #d0f0f0; }
+tbody td { padding: 14px 18px; font-size: 0.95rem; text-align: center; }
+tbody tr:last-child { border-bottom: none; }
+.mono { font-family: monospace; font-size: 1rem; color: var(--violet); font-weight: 700; }
+
+/* ===== GROWTH DECAY VIZ ===== */
+.growth-track {
+  height: 60px; background: #f8fafc; border-radius: 14px; overflow: hidden;
+  position: relative; margin: 12px 0; border: 2px solid var(--border);
+}
+.growth-bar {
+  height: 100%; border-radius: 12px; transition: width 0.8s cubic-bezier(.34,1.56,.64,1);
+  display: flex; align-items: center; padding: 0 16px; color: #fff;
+  font-weight: 800; font-size: 0.9rem; position: relative;
+}
+
+/* ===== SLOPE EXPLORER ===== */
+.slope-info { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+.slope-chip {
+  background: #d0f0f0; border: 2px solid #80cccc;
+  border-radius: 10px; padding: 8px 16px; font-weight: 700; font-size: 0.9rem; color: var(--sky);
+}
+
+/* ===== MATCHSTICK ===== */
+.match-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 8px 0; justify-content: center; }
+.matchstick {
+  width: 4px; height: 30px; background: linear-gradient(to bottom, #f59e0b, #d97706);
+  border-radius: 2px; position: relative; display: inline-block; transition: all 0.4s;
+}
+.matchstick::before {
+  content: ''; position: absolute; top: -4px; left: -2px;
+  width: 8px; height: 8px; background: #ef4444; border-radius: 50%;
+}
+.matchstick-h {
+  width: 30px; height: 4px; background: linear-gradient(to right, #f59e0b, #d97706);
+  border-radius: 2px; position: relative; display: inline-block;
+}
+.matchstick-h::before {
+  content: ''; position: absolute; left: -4px; top: -2px;
+  width: 8px; height: 8px; background: #ef4444; border-radius: 50%;
+}
+
+/* ===== CHAPTER SUMMARY ===== */
+.summary-item {
+  display: flex; gap: 16px; align-items: flex-start; padding: 20px;
+  border-radius: 16px; background: #f0f9ff; border: 2px solid var(--border);
+  margin-bottom: 12px; transition: all 0.2s; text-align: left;
+}
+.summary-item:hover { background: #d0f0f0; border-color: #80cccc; }
+.summary-item .num {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: #fff;
+}
+.summary-item p { font-size: 0.95rem; line-height: 1.6; padding-top: 8px; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: linear-gradient(135deg, #0d3b4a, #0b4f6c);
+  color: #94a3b8; text-align: center; padding: 40px 20px; position: relative; z-index: 1;
+}
+footer .footer-logo { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: #fff; margin-bottom: 8px; }
+
+/* ===== CONFETTI ===== */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px;
+  top: -20px; animation: confettiFall 3s linear forwards;
+  pointer-events: none; z-index: 9999; border-radius: 2px;
+}
+@keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+/* ===== ANIMATIONS ===== */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== TABS ===== */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; justify-content: center; }
+.tab-btn {
+  padding: 10px 22px; border-radius: 12px; border: 2.5px solid var(--border);
+  background: #f8fafc; font-weight: 700; cursor: pointer; transition: all 0.2s;
+  font-size: 0.9rem; font-family: 'Nunito', sans-serif;
+}
+.tab-btn.active { background: var(--sky); color: #fff; border-color: var(--sky); }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeUp 0.4s ease; }
+
+/* ===== PRACTICE ===== */
+.practice-input {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; justify-content: center;
+}
+.practice-input input {
+  padding: 10px 16px; border-radius: 12px; border: 2px solid var(--border);
+  font-size: 1rem; font-family: 'Nunito', sans-serif; outline: none; width: 100px; transition: border 0.2s;
+}
+.practice-input input:focus { border-color: var(--sky); }
+.ans-check { padding: 10px 18px; border-radius: 12px; font-size: 1rem; font-weight: 700; transition: all 0.3s; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 4px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .quiz-opts { grid-template-columns: 1fr; }
+  .section { padding: 60px 16px; }
+  .machine-container { gap: 10px; }
+}
+
+/* ===== SECTION WRAPPERS ===== */
+.section-wrap {
+  max-width: 100%; padding: 80px 40px; position: relative; z-index: 1;
+}
+.section-wrap .inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+</style>
+</head>
+<body>
+<div class="bg-symbol" style="left:5%;top:10%;animation-delay:0s;font-size:1.2rem">x</div>
+<div class="bg-symbol" style="left:15%;top:40%;animation-delay:2s;font-size:1.6rem">y</div>
+<div class="bg-symbol" style="left:25%;top:70%;animation-delay:4s;font-size:2.0rem">n</div>
+<div class="bg-symbol" style="left:35%;top:20%;animation-delay:6s;font-size:1.2rem">+</div>
+<div class="bg-symbol" style="left:45%;top:55%;animation-delay:1s;font-size:1.6rem">=</div>
+<div class="bg-symbol" style="left:55%;top:85%;animation-delay:3s;font-size:2.0rem">2x</div>
+<div class="bg-symbol" style="left:65%;top:15%;animation-delay:5s;font-size:1.2rem">ax+b</div>
+<div class="bg-symbol" style="left:75%;top:45%;animation-delay:7s;font-size:1.6rem">∑</div>
+<div class="bg-symbol" style="left:85%;top:75%;animation-delay:2.5s;font-size:2.0rem">∞</div>
+<div class="bg-symbol" style="left:10%;top:90%;animation-delay:4.5s;font-size:1.2rem">f(x)</div>
+<div class="bg-symbol" style="left:90%;top:30%;animation-delay:1.5s;font-size:1.6rem">3x+1</div>
+<div class="bg-symbol" style="left:50%;top:5%;animation-delay:3.5s;font-size:2.0rem">±</div>
+<div class="bg-symbol" style="left:30%;top:95%;animation-delay:6.5s;font-size:1.2rem">∝</div>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+  <span class="floating">📐</span>
+  <span class="floating">✏️</span>
+  <span class="floating">📊</span>
+  <span class="floating">🎯</span>
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:24px;animation:fadeDown 0.6s ease;">
+   
+  <div class="hero-badge">GANITA MANJARI • GRADE 9 • CHAPTER 2</div>
+  <h1>Introduction to<br>Linear Polynomials</h1>
+  <p>Explore the beautiful world of linear expressions through real-life stories, animations, and interactive challenges!</p>
+  <div class="hero-cards">
+    <div class="hero-card"><div class="icon">🔢</div><span>Polynomials</span></div>
+    <div class="hero-card"><div class="icon">📈</div><span>Linear Patterns</span></div>
+    <div class="hero-card"><div class="icon">🌱</div><span>Growth & Decay</span></div>
+    <div class="hero-card"><div class="icon">🗺️</div><span>Graphing</span></div>
+    <div class="hero-card"><div class="icon">🎮</div><span>Quiz & Fun</span></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <ul>
+    <li><a href="#intro">📖 Introduction</a></li>
+    <li><a href="#types">🔢 Degrees</a></li>
+    <li><a href="#machine">⚙️ Machine</a></li>
+    <li><a href="#reallife">🌍 Real Life</a></li>
+    <li><a href="#patterns">🟠 Patterns</a></li>
+    <li><a href="#growth">📈 Growth & Decay</a></li>
+    <li><a href="#graph">📊 Graphing</a></li>
+    <li><a href="#quiz">🎯 Quiz</a></li>
+    <li><a href="#summary">📋 Summary</a></li>
+  </ul>
+</nav>
+
+<!-- INTRO -->
+<section class="section fade-in" id="intro">
+  <div class="section-header">
+    <div class="tag" style="background:#e0f2fe;color:var(--sky)">Chapter 2.1</div>
+    <h2>What is an Algebraic Expression?</h2>
+    <p>Let's start with Raju's shopping trip to understand variables, coefficients, and terms!</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:32px">
+    <div class="card" style="background:linear-gradient(135deg,#fef9c3,#fef08a);border-color:#fde047">
+      <div style="font-size:3rem;margin-bottom:12px">🛍️</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:12px">Raju's Shopping Story</h3>
+      <p style="line-height:1.7">Raju buys <strong>x red boxes</strong> (4 pens each) and <strong>y blue boxes</strong> (5 pencils each) + 3 free pens.</p>
+      <div style="background:#fff;border-radius:14px;padding:16px;margin-top:16px;text-align:center">
+        <span style="font-family:'Fredoka One',cursive;font-size:1.8rem;color:#8b5cf6">4x + 5y + 3</span>
+        <div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <span style="background:#e0f2fe;color:var(--sky);padding:4px 12px;border-radius:8px;font-size:0.8rem;font-weight:700">4x → pens</span>
+          <span style="background:#dcfce7;color:var(--mint);padding:4px 12px;border-radius:8px;font-size:0.8rem;font-weight:700">5y → pencils</span>
+          <span style="background:#fef9c3;color:#d97706;padding:4px 12px;border-radius:8px;font-size:0.8rem;font-weight:700">3 → free pens</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-color:#86efac">
+      <div style="font-size:3rem;margin-bottom:12px">🏡</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:12px">Garden Cost Problem</h3>
+      <p style="line-height:1.7">A rectangular garden with length <strong>l</strong> and width <strong>w</strong>. Wire fence: ₹100/m, Wood fence: ₹80/m, Seeds: ₹50/m²</p>
+      <div style="background:#fff;border-radius:14px;padding:16px;margin-top:16px;text-align:center">
+        <span style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:#10b981">200l + 160w + 50lw</span>
+        <p style="font-size:0.8rem;color:var(--subtext);margin-top:6px">Total Cost Expression</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box info-sky">
+    <div class="icon">💡</div>
+    <div class="content">
+      <h4>Key Vocabulary</h4>
+      <p><strong>Variables</strong> — Letters representing unknown numbers (x, y, z)<br>
+      <strong>Coefficients</strong> — Numbers multiplied with variables (4 in 4x)<br>
+      <strong>Constants</strong> — Fixed numbers with no variable (like 3 in 4x+5y+3)<br>
+      <strong>Terms</strong> — Parts separated by + or − signs</p>
+    </div>
+  </div>
+
+  <!-- Interactive term identifier -->
+  <div class="card" style="margin-top:28px">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:6px">🔍 Identify the Parts!</h3>
+    <p style="color:var(--subtext);margin-bottom:20px">Click on each part of the expression to learn what it is!</p>
+    <div style="text-align:center;font-family:'Fredoka One',cursive;font-size:2.5rem;letter-spacing:4px;margin-bottom:24px">
+      <span class="term-hover" data-info="TERM: '4x' — 4 is the COEFFICIENT, x is the VARIABLE" style="color:#0ea5e9;cursor:pointer;padding:4px 8px;border-radius:8px;transition:all 0.2s" onmouseover="showTermInfo(this)" onmouseout="hideTermInfo()">4x</span>
+      <span style="color:#94a3b8;padding:0 4px">+</span>
+      <span class="term-hover" data-info="TERM: '5y' — 5 is the COEFFICIENT, y is the VARIABLE" style="color:#10b981;cursor:pointer;padding:4px 8px;border-radius:8px;transition:all 0.2s" onmouseover="showTermInfo(this)" onmouseout="hideTermInfo()">5y</span>
+      <span style="color:#94a3b8;padding:0 4px">+</span>
+      <span class="term-hover" data-info="CONSTANT TERM: '3' — No variable, just a fixed number!" style="color:#f59e0b;cursor:pointer;padding:4px 8px;border-radius:8px;transition:all 0.2s" onmouseover="showTermInfo(this)" onmouseout="hideTermInfo()">3</span>
+    </div>
+    <div id="termInfo" style="text-align:center;background:#f0f9ff;border-radius:14px;padding:16px;font-weight:700;color:var(--sky);min-height:54px;transition:all 0.3s;font-size:1rem">
+      👆 Hover over any part of the expression!
+    </div>
+  </div>
+</section>
+
+<!-- DEGREE TYPES -->
+<section class="section fade-in" id="types" style="background:linear-gradient(180deg,#f8fafc,#f0f9ff);max-width:100%;padding:80px 40px">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+  <div class="section-header">
+    <div class="tag" style="background:#ede9fe;color:var(--violet)">Polynomial Types</div>
+    <h2>Degrees of Polynomials</h2>
+    <p>The degree is the highest power of the variable. Different degrees have special names!</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="degree-card dc-0" data-num="0">
+      <div class="deg-icon">🔴</div>
+      <h3>Constant</h3>
+      <p>Degree 0 — No variable!</p>
+      <div class="example">8 = 8x⁰</div>
+    </div>
+    <div class="degree-card dc-1" data-num="1">
+      <div class="deg-icon">📏</div>
+      <h3>Linear</h3>
+      <p>Degree 1 — Our focus!</p>
+      <div class="example">3z + 7</div>
+    </div>
+    <div class="degree-card dc-2" data-num="2">
+      <div class="deg-icon">🎪</div>
+      <h3>Quadratic</h3>
+      <p>Degree 2 — U-shaped!</p>
+      <div class="example">x² + 5x + 1</div>
+    </div>
+    <div class="degree-card dc-3" data-num="3">
+      <div class="deg-icon">🌀</div>
+      <h3>Cubic</h3>
+      <p>Degree 3 — S-shaped!</p>
+      <div class="example">5y³ + y² + 2y − 1</div>
+    </div>
+  </div>
+
+  <!-- Practice finding degree -->
+  <div class="card" style="margin-top:32px">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:6px">🎮 Find the Degree!</h3>
+    <p style="color:var(--subtext);margin-bottom:24px">Look at each polynomial and find its degree. Click to reveal!</p>
+    <div class="grid-3" id="degreeCards">
+      <div class="deg-quiz-card" style="background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:20px;text-align:center;cursor:pointer" onclick="revealDegree(this,'2')">
+        <div style="font-family:monospace;font-size:1.3rem;color:#1e293b;font-weight:700;margin-bottom:12px">2x² − 5x + 3</div>
+        <div class="deg-answer" style="display:none;background:#10b981;color:#fff;border-radius:10px;padding:8px;font-weight:700">Degree: 2 (Quadratic)</div>
+        <div class="deg-hint" style="color:#94a3b8;font-size:0.85rem">👆 Click to reveal!</div>
+      </div>
+      <div class="deg-quiz-card" style="background:#fef9c3;border:2px solid #fde047;border-radius:16px;padding:20px;text-align:center;cursor:pointer" onclick="revealDegree(this,'3')">
+        <div style="font-family:monospace;font-size:1.3rem;color:#1e293b;font-weight:700;margin-bottom:12px">y³ + 2y − 1</div>
+        <div class="deg-answer" style="display:none;background:#f59e0b;color:#fff;border-radius:10px;padding:8px;font-weight:700">Degree: 3 (Cubic)</div>
+        <div class="deg-hint" style="color:#94a3b8;font-size:0.85rem">👆 Click to reveal!</div>
+      </div>
+      <div class="deg-quiz-card" style="background:#ffe4e6;border:2px solid #fecdd3;border-radius:16px;padding:20px;text-align:center;cursor:pointer" onclick="revealDegree(this,'0')">
+        <div style="font-family:monospace;font-size:1.3rem;color:#1e293b;font-weight:700;margin-bottom:12px">−9</div>
+        <div class="deg-answer" style="display:none;background:#f43f5e;color:#fff;border-radius:10px;padding:8px;font-weight:700">Degree: 0 (Constant)</div>
+        <div class="deg-hint" style="color:#94a3b8;font-size:0.85rem">👆 Click to reveal!</div>
+      </div>
+      <div class="deg-quiz-card" style="background:#ede9fe;border:2px solid #c4b5fd;border-radius:16px;padding:20px;text-align:center;cursor:pointer" onclick="revealDegree(this,'1')">
+        <div style="font-family:monospace;font-size:1.3rem;color:#1e293b;font-weight:700;margin-bottom:12px">4z − 3</div>
+        <div class="deg-answer" style="display:none;background:#8b5cf6;color:#fff;border-radius:10px;padding:8px;font-weight:700">Degree: 1 (Linear! ✨)</div>
+        <div class="deg-hint" style="color:#94a3b8;font-size:0.85rem">👆 Click to reveal!</div>
+      </div>
+      <div class="deg-quiz-card" style="background:#dcfce7;border:2px solid #86efac;border-radius:16px;padding:20px;text-align:center;cursor:pointer" onclick="revealDegree(this,'4')">
+        <div style="font-family:monospace;font-size:1.3rem;color:#1e293b;font-weight:700;margin-bottom:12px">x⁴ − 3x³ + 6x²</div>
+        <div class="deg-answer" style="display:none;background:#10b981;color:#fff;border-radius:10px;padding:8px;font-weight:700">Degree: 4 (Quartic)</div>
+        <div class="deg-hint" style="color:#94a3b8;font-size:0.85rem">👆 Click to reveal!</div>
+      </div>
+      <div class="deg-quiz-card" style="background:#fce7f3;border:2px solid #f9a8d4;border-radius:16px;padding:20px;text-align:center;cursor:pointer" onclick="revealDegree(this,'1')">
+        <div style="font-family:monospace;font-size:1.3rem;color:#1e293b;font-weight:700;margin-bottom:12px">5x − 3</div>
+        <div class="deg-answer" style="display:none;background:#ec4899;color:#fff;border-radius:10px;padding:8px;font-weight:700">Degree: 1 (Linear! ✨)</div>
+        <div class="deg-hint" style="color:#94a3b8;font-size:0.85rem">👆 Click to reveal!</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- INPUT OUTPUT MACHINE -->
+<section class="section fade-in" id="machine">
+  <div class="section-header">
+    <div class="tag" style="background:#dcfce7;color:var(--mint)">Section 2.2</div>
+    <h2>The Polynomial Machine ⚙️</h2>
+    <p>A polynomial is like a magic machine — put in a number (input x), and get an answer (output)!</p>
+  </div>
+
+  <div class="evaluator">
+    <h3>🎛️ Polynomial Evaluator</h3>
+    <p>Choose a polynomial type and enter a value of x to see the magic!</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setPolyType('linear')" id="tab-linear" style="background:var(--sky);color:#fff;border-color:var(--sky)">📏 Linear</button>
+      <button class="tab-btn" onclick="setPolyType('quadratic')" id="tab-quad">🎪 Quadratic</button>
+      <button class="tab-btn" onclick="setPolyType('cubic')" id="tab-cubic">🌀 Cubic</button>
+      <button class="tab-btn" onclick="setPolyType('custom')" id="tab-custom">✏️ Custom</button>
+    </div>
+    <div id="poly-display" style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--amber);margin-bottom:20px;text-align:center;transition:all 0.3s">
+      p(x) = 2x + 3
+    </div>
+    <div class="poly-input">
+      <input type="number" id="xInput" placeholder="Enter x value" value="4" style="max-width:180px">
+      <button class="btn btn-primary" onclick="evaluatePoly()">Calculate! 🚀</button>
+    </div>
+    <div class="machine-container">
+      <div class="machine-io">
+        <div class="io-label">INPUT</div>
+        <div class="io-value" id="io-in">x = 4</div>
+      </div>
+      <div class="arrow-anim">→</div>
+      <div class="machine-box">
+        <div class="gear">⚙️</div>
+        <div class="formula" id="machine-formula">2x + 3</div>
+      </div>
+      <div class="arrow-anim">→</div>
+      <div class="machine-io">
+        <div class="io-label">OUTPUT</div>
+        <div class="io-value" id="io-out">?</div>
+      </div>
+    </div>
+    <div class="result-box show" id="evalResult">🎯 p(4) = 2×4 + 3 = <strong>11</strong> — Enter your own x above!</div>
+  </div>
+
+  <div class="info-box info-amber" style="margin-top:28px">
+    <div class="icon">🧮</div>
+    <div class="content">
+      <h4>Chess Club Example (Example 5)</h4>
+      <p>A chess club charges ₹200 joining fee + ₹50 per match. For <strong>m</strong> matches played, the total cost = <strong>200 + 50m</strong> — a linear polynomial! The cost increases by a constant ₹50 for each extra match.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REAL LIFE APPLICATIONS -->
+<section class="section fade-in" id="reallife" style="background:linear-gradient(180deg,#f0f9ff,#f8fafc);max-width:100%;padding:80px 40px">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+  <div class="section-header">
+    <div class="tag" style="background:#fef9c3;color:#d97706">Real Life Magic</div>
+    <h2>🌍 Linear Polynomials Around Us</h2>
+    <p>These powerful expressions model everyday situations — from taxi rides to mobile bills!</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:40px">
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">🚕</div>
+      <div class="app-body">
+        <h4>Auto-Rickshaw Fare</h4>
+        <p>Starting at ₹25 (flat), then ₹15/km after 2km. The cost is linear — each km adds a fixed amount.</p>
+        <div class="formula-tag">C = 15n − 5, (n ≥ 2)</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#10b981,#f59e0b)">📱</div>
+      <div class="app-body">
+        <h4>Mobile Data Bill</h4>
+        <p>Fixed monthly fee + cost per GB used. A student's bill at 10 GB = ₹350, at 20 GB = ₹550.</p>
+        <div class="formula-tag">y = 20x + 150</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#f43f5e,#f97316)">💰</div>
+      <div class="app-body">
+        <h4>Pocket Money Tracking</h4>
+        <p>Bela has ₹100, spends ₹5/day. After n days, remaining = ₹(100 − 5n). It's linear decay!</p>
+        <div class="formula-tag">Amount = 100 − 5n</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">🏗️</div>
+      <div class="app-body">
+        <h4>Construction Costs</h4>
+        <p>A builder charges a base fee plus per-floor cost. Total cost = base + rate × floors.</p>
+        <div class="formula-tag">C = b + r·n</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#f59e0b,#10b981)">🌡️</div>
+      <div class="app-body">
+        <h4>Temperature Conversion</h4>
+        <p>Celsius to Fahrenheit is a perfect linear relationship! Useful in science and cooking.</p>
+        <div class="formula-tag">°F = (9/5)°C + 32</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#0ea5e9,#10b981)">🏊</div>
+      <div class="app-body">
+        <h4>Water Tank Level</h4>
+        <p>A tank starts at 3m height, loses 0.5m every month in summer. Linear decay in action!</p>
+        <div class="formula-tag">h(t) = 3 − 0.5t</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#6366f1,#f43f5e)">🌱</div>
+      <div class="app-body">
+        <h4>Plant Growth</h4>
+        <p>A plant starts at 1.75 feet, grows 0.5 feet/month. After t months, height = 1.75 + 0.5t.</p>
+        <div class="formula-tag">h = 1.75 + 0.5t</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#f97316,#8b5cf6)">📉</div>
+      <div class="app-body">
+        <h4>Phone Depreciation</h4>
+        <p>A ₹10,000 phone loses ₹800 value each year. Its value: ₹(10000 − 800t) — linear decay.</p>
+        <div class="formula-tag">v = 10000 − 800t</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-img" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">🏘️</div>
+      <div class="app-body">
+        <h4>Village Population</h4>
+        <p>Starting at 750, 50 people join per year. Population = 750 + 50t — linear growth!</p>
+        <div class="formula-tag">P = 750 + 50t</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SIMULATORS -->
+  <h3 style="font-family:'Fredoka One',cursive;font-size:1.8rem;margin-bottom:24px;text-align:center">🎮 Live Simulators</h3>
+  <div class="grid-2">
+    <!-- Auto Rickshaw Simulator -->
+    <div class="simulator">
+      <div style="font-size:2.5rem">🚕</div>
+      <h4>Auto-Rickshaw Fare Calculator</h4>
+      <div class="sim-subtitle">C(n) = 15n − 5 for n ≥ 2 km</div>
+      <div class="range-group">
+        <label>Distance (km) <span id="distVal">5</span></label>
+        <input type="range" min="2" max="30" value="5" id="distSlider" oninput="calcRickshaw()">
+      </div>
+      <div class="sim-result">
+        <div class="sim-val" id="rickshawFare">₹70</div>
+        <div class="sim-label">Total Fare</div>
+      </div>
+      <div style="margin-top:12px;font-size:0.85rem;color:var(--subtext)">Formula: 25 + 15×(distance−2)</div>
+    </div>
+
+    <!-- Mobile Bill Simulator -->
+    <div class="simulator">
+      <div style="font-size:2.5rem">📱</div>
+      <h4>Mobile Data Bill</h4>
+      <div class="sim-subtitle">y = 20x + 150 (₹ per GB)</div>
+      <div class="range-group">
+        <label>Data Used (GB) <span id="gbVal">10</span></label>
+        <input type="range" min="0" max="50" value="10" id="gbSlider" oninput="calcBill()">
+      </div>
+      <div class="sim-result" style="background:linear-gradient(135deg,var(--violet),var(--indigo))">
+        <div class="sim-val" id="mobileBill">₹350</div>
+        <div class="sim-label">Monthly Bill</div>
+      </div>
+      <div style="margin-top:12px;font-size:0.85rem;color:var(--subtext)">Fixed: ₹150 | Per GB: ₹20</div>
+    </div>
+
+    <!-- Plant Growth Simulator -->
+    <div class="simulator">
+      <div style="font-size:2.5rem">🌱</div>
+      <h4>Plant Height Tracker</h4>
+      <div class="sim-subtitle">h(t) = 1.75 + 0.5t feet</div>
+      <div class="range-group">
+        <label>Months <span id="monthVal">4</span></label>
+        <input type="range" min="0" max="24" value="4" id="monthSlider" oninput="calcPlant()">
+      </div>
+      <div id="plantBar" style="background:#f0f9ff;border-radius:12px;height:50px;margin:12px 0;overflow:hidden;border:2px solid #bae6fd;position:relative">
+        <div id="plantFill" style="height:100%;background:linear-gradient(90deg,#10b981,#0ea5e9);border-radius:10px;transition:width 0.8s;width:20%;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:700;font-size:0.85rem">🌿 Growing!</div>
+      </div>
+      <div class="sim-result" style="background:linear-gradient(135deg,var(--mint),#0891b2)">
+        <div class="sim-val" id="plantHeight">3.75 ft</div>
+        <div class="sim-label">Current Height</div>
+      </div>
+    </div>
+
+    <!-- Pocket Money Simulator -->
+    <div class="simulator">
+      <div style="font-size:2.5rem">💰</div>
+      <h4>Bela's Pocket Money</h4>
+      <div class="sim-subtitle">Balance = 100 − 5n</div>
+      <div class="range-group">
+        <label>Days Passed <span id="dayVal">5</span></label>
+        <input type="range" min="0" max="20" value="5" id="daySlider" oninput="calcMoney()">
+      </div>
+      <div id="moneyBar" style="background:#f0f9ff;border-radius:12px;height:50px;margin:12px 0;overflow:hidden;border:2px solid #fecdd3;position:relative">
+        <div id="moneyFill" style="height:100%;background:linear-gradient(90deg,#f43f5e,#f97316);border-radius:10px;transition:width 0.8s;width:75%;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:700;font-size:0.85rem">💸 Spending!</div>
+      </div>
+      <div class="sim-result" style="background:linear-gradient(135deg,var(--coral),var(--amber))">
+        <div class="sim-val" id="moneyLeft">₹75</div>
+        <div class="sim-label">Money Remaining</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- PATTERNS -->
+<section class="section fade-in" id="patterns">
+  <div class="section-header">
+    <div class="tag" style="background:#ede9fe;color:var(--violet)">Section 2.3</div>
+    <h2>🟠 Exploring Linear Patterns</h2>
+    <p>Watch tiles grow stage by stage — and discover the hidden linear formula!</p>
+  </div>
+
+  <div class="card" style="text-align:center;margin-bottom:28px">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:6px">Square Tile Pattern</h3>
+    <p style="color:var(--subtext);margin-bottom:24px">Number of tiles at Stage n = <strong style="color:var(--violet);font-family:'Fredoka One',cursive;font-size:1.2rem">2n − 1</strong></p>
+    <div id="tilesDisplay" style="display:flex;gap:24px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px"></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="showTiles()">▶ Animate Tiles</button>
+      <button class="btn btn-success" onclick="clearTiles()">↺ Reset</button>
+    </div>
+    <div id="tileFormula" style="margin-top:16px;font-size:1rem;font-weight:700;color:var(--subtext)">Click Animate to see the pattern!</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:12px">📊 Stage vs Tiles Table</h3>
+      <table>
+        <thead><tr><th>Stage (n)</th><th>Tiles (2n−1)</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>1</td><td>—</td></tr>
+          <tr><td>2</td><td>3</td><td style="color:var(--mint)">+2</td></tr>
+          <tr><td>3</td><td>5</td><td style="color:var(--mint)">+2</td></tr>
+          <tr><td>4</td><td>7</td><td style="color:var(--mint)">+2</td></tr>
+          <tr><td>5</td><td>9</td><td style="color:var(--mint)">+2</td></tr>
+          <tr><td>n</td><td class="mono">2n−1</td><td style="color:var(--mint)">always +2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:12px">🔢 Stage Predictor</h3>
+      <p style="color:var(--subtext);margin-bottom:16px">Use the formula 2n−1 to find any stage!</p>
+      <div class="range-group">
+        <label>Stage Number (n) <span id="stageN">5</span></label>
+        <input type="range" min="1" max="50" value="5" id="stageSlider" oninput="calcStage()">
+      </div>
+      <div style="background:linear-gradient(135deg,var(--violet),var(--indigo));color:#fff;border-radius:16px;padding:20px;text-align:center;margin-top:12px">
+        <div style="font-family:'Fredoka One',cursive;font-size:2.5rem" id="stageTiles">9</div>
+        <div style="font-size:0.85rem;opacity:0.85">Square Tiles</div>
+      </div>
+      <div style="margin-top:12px">
+        <p style="font-size:0.9rem;color:var(--subtext)">🤔 Which stage has 21 tiles?</p>
+        <p style="font-weight:700;color:var(--violet)">2n−1=21 → n=11 (Stage 11!)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matchstick Pattern -->
+  <div class="card" style="margin-top:28px">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:6px">🔥 Matchstick Hexagon Pattern</h3>
+    <p style="color:var(--subtext);margin-bottom:20px">Each new hexagon shares a side with the previous — how many matchsticks for n hexagons?</p>
+    <div id="matchDisplay" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:16px">
+      <div style="text-align:center;padding:16px;background:#fef9c3;border-radius:16px;border:2px solid #fde047">
+        <div style="font-size:1.5rem;margin-bottom:6px">🔥 × 6</div>
+        <div style="font-weight:700;color:#d97706">Stage 1 = 6 sticks</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:#fef9c3;border-radius:16px;border:2px solid #fde047">
+        <div style="font-size:1.5rem;margin-bottom:6px">🔥 × 11</div>
+        <div style="font-weight:700;color:#d97706">Stage 2 = 11 sticks</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:#fef9c3;border-radius:16px;border:2px solid #fde047">
+        <div style="font-size:1.5rem;margin-bottom:6px">🔥 × 16</div>
+        <div style="font-weight:700;color:#d97706">Stage 3 = 16 sticks</div>
+      </div>
+    </div>
+    <button class="btn btn-amber" onclick="buildMatchsticks()" style="margin-bottom:16px">🔥 Build Hexagons</button>
+    <div class="info-box info-mint" style="margin-top:0">
+      <div class="icon">💡</div>
+      <div class="content">
+        <h4>Formula Discovery</h4>
+        <p>Stage 1: 6 sticks | Stage 2: 11 sticks | Stage 3: 16 sticks<br>
+        The pattern: Start with 6, add 5 each time.<br>
+        <strong>For stage n: Total = 5n + 1 matchsticks!</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH AND DECAY -->
+<section class="section fade-in" id="growth" style="background:linear-gradient(180deg,#f8fafc,#f0f9ff);max-width:100%;padding:80px 40px">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+  <div class="section-header">
+    <div class="tag" style="background:#dcfce7;color:var(--mint)">Section 2.4</div>
+    <h2>📈 Linear Growth & 📉 Linear Decay</h2>
+    <p>When something increases or decreases by the same amount each time — that's linear!</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:32px">
+    <div class="card" style="border-left:6px solid var(--mint)">
+      <div style="font-size:3rem;margin-bottom:12px">📈</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--mint);margin-bottom:8px">Linear Growth</h3>
+      <p style="color:var(--subtext);margin-bottom:16px">Quantity <strong>increases</strong> by a fixed amount over equal intervals.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="growth-bar" style="background:linear-gradient(90deg,#dcfce7,#bbf7d0);padding:0;margin:0">
+          <div class="growth-bar" style="width:25%;background:linear-gradient(90deg,var(--mint),#0891b2)">Year 0</div>
+        </div>
+        <div class="growth-bar" style="background:linear-gradient(90deg,#dcfce7,#bbf7d0);padding:0;margin:0">
+          <div class="growth-bar" style="width:45%;background:linear-gradient(90deg,var(--mint),#0891b2)">Year 2</div>
+        </div>
+        <div class="growth-bar" style="background:linear-gradient(90deg,#dcfce7,#bbf7d0);padding:0;margin:0">
+          <div class="growth-bar" style="width:65%;background:linear-gradient(90deg,var(--mint),#0891b2)">Year 4</div>
+        </div>
+        <div class="growth-bar" style="background:linear-gradient(90deg,#dcfce7,#bbf7d0);padding:0;margin:0">
+          <div class="growth-bar" style="width:85%;background:linear-gradient(90deg,var(--mint),#0891b2)">Year 6</div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:0.85rem;color:var(--subtext)">Example: Village population P = 750 + 50t</p>
+    </div>
+
+    <div class="card" style="border-left:6px solid var(--coral)">
+      <div style="font-size:3rem;margin-bottom:12px">📉</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--coral);margin-bottom:8px">Linear Decay</h3>
+      <p style="color:var(--subtext);margin-bottom:16px">Quantity <strong>decreases</strong> by a fixed amount over equal intervals.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="growth-bar" style="background:#ffe4e6;padding:0;margin:0">
+          <div class="growth-bar" style="width:85%;background:linear-gradient(90deg,var(--coral),var(--amber))">Month 0</div>
+        </div>
+        <div class="growth-bar" style="background:#ffe4e6;padding:0;margin:0">
+          <div class="growth-bar" style="width:65%;background:linear-gradient(90deg,var(--coral),var(--amber))">Month 2</div>
+        </div>
+        <div class="growth-bar" style="background:#ffe4e6;padding:0;margin:0">
+          <div class="growth-bar" style="width:45%;background:linear-gradient(90deg,var(--coral),var(--amber))">Month 4</div>
+        </div>
+        <div class="growth-bar" style="background:#ffe4e6;padding:0;margin:0">
+          <div class="growth-bar" style="width:25%;background:linear-gradient(90deg,var(--coral),var(--amber))">Month 6</div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:0.85rem;color:var(--subtext)">Example: Tank water h(t) = 3 − 0.5t</p>
+    </div>
+  </div>
+
+  <!-- Journey Cost Simulator -->
+  <div class="evaluator" style="margin-bottom:28px">
+    <h3>🚗 Journey Cost Simulator (Example 9)</h3>
+    <p>C(d) = 100 + 60d — Base cost ₹100 + ₹60/km</p>
+    <div class="range-group" style="margin-bottom:20px">
+      <label style="color:rgba(255,255,255,0.8)">Distance (km): <span style="color:var(--amber)" id="journeyDist">5</span></label>
+      <input type="range" min="0" max="20" value="5" id="journeySlider" oninput="calcJourney()">
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px" id="journeyGrid">
+      <div style="background:rgba(255,255,255,0.12);border-radius:12px;padding:12px 6px;text-align:center;font-size:0.8rem;font-weight:700">0km<br><span style="color:#a5f3f3">₹100</span></div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:12px;padding:12px 6px;text-align:center;font-size:0.8rem;font-weight:700">2km<br><span style="color:#a5f3f3">₹220</span></div>
+      <div style="background:rgba(255,255,255,0.18);border-radius:12px;padding:12px 6px;text-align:center;font-size:0.8rem;font-weight:700;border:2px solid rgba(255,255,255,0.4)">5km<br><span style="color:#a5f3f3">₹400</span></div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:12px;padding:12px 6px;text-align:center;font-size:0.8rem;font-weight:700">10km<br><span style="color:#a5f3f3">₹700</span></div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:12px;padding:12px 6px;text-align:center;font-size:0.8rem;font-weight:700">15km<br><span style="color:#a5f3f3">₹1000</span></div>
+      <div style="background:rgba(255,255,255,0.12);border-radius:12px;padding:12px 6px;text-align:center;font-size:0.8rem;font-weight:700">20km<br><span style="color:#a5f3f3">₹1300</span></div>
+    </div>
+    <div class="result-box show" id="journeyResult">Cost for 5 km = ₹100 + 60×5 = ₹400</div>
+  </div>
+  </div>
+</section>
+
+<!-- GRAPHING -->
+<section class="section fade-in" id="graph">
+  <div class="section-header">
+    <div class="tag" style="background:#e0f2fe;color:var(--sky)">Section 2.6</div>
+    <h2>📊 Visualising Linear Relationships</h2>
+    <p>Every linear equation y = ax + b draws a perfect straight line. Let's explore how a and b affect the line!</p>
+  </div>
+
+  <div class="card" style="margin-bottom:28px">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:20px">Interactive Line Grapher</h3>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1;min-width:260px">
+        <div class="range-group">
+          <label>Slope (a) <span id="slopeVal" style="color:var(--sky)">2</span></label>
+          <input type="range" min="-5" max="5" step="0.5" value="2" id="slopeSlider" oninput="updateGraph()">
+        </div>
+        <div class="range-group">
+          <label>Y-Intercept (b) <span id="interceptVal" style="color:var(--coral)">1</span></label>
+          <input type="range" min="-8" max="8" step="1" value="1" id="interceptSlider" oninput="updateGraph()">
+        </div>
+        <div style="background:#f8fafc;border:2px solid var(--border);border-radius:14px;padding:16px;margin-top:8px">
+          <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:8px" id="equationDisplay">y = 2x + 1</div>
+          <div class="slope-info">
+            <div class="slope-chip" id="slopeChip">Slope: 2 (Steep ↗)</div>
+            <div class="slope-chip" id="interceptChip" style="background:#ffe4e6;border-color:#fecdd3;color:var(--coral)">Y-int: 1</div>
+          </div>
+          <div id="slopeInfo" style="margin-top:12px;font-size:0.9rem;color:var(--subtext);line-height:1.5">📈 <strong>Positive slope</strong> — Linear Growth!</div>
+        </div>
+        <div style="margin-top:16px">
+          <button class="btn btn-primary" onclick="addLine()" style="margin-right:8px">+ Add Line</button>
+          <button class="btn" onclick="clearLines()" style="background:#f1f5f9;color:var(--text)">Clear All</button>
+        </div>
+      </div>
+      <div style="flex:2;min-width:300px">
+        <canvas id="graphCanvas" style="width:100%;max-height:400px;image-rendering:auto"></canvas>
+      </div>
+    </div>
+
+    <div class="info-box info-sky" style="margin-top:20px">
+      <div class="icon">📐</div>
+      <div class="content">
+        <h4>Key Observations from y = ax + b</h4>
+        <p>• When <strong>b = 0</strong>: Line passes through origin (0,0)<br>
+        • When <strong>a changes</strong> (b fixed): Slope changes, y-intercept stays the same<br>
+        • When <strong>b changes</strong> (a fixed): Lines are PARALLEL — they shift up or down<br>
+        • <strong>Positive a</strong> → line goes up (linear growth) | <strong>Negative a</strong> → line goes down (decay)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parallel Lines Demo -->
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:6px">🔀 Parallel Lines Explorer</h3>
+    <p style="color:var(--subtext);margin-bottom:20px">Lines with equal slopes but different y-intercepts are always parallel!</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn btn-primary" onclick="drawParallel(2)">Slope = 2</button>
+      <button class="btn btn-success" onclick="drawParallel(-1)">Slope = −1</button>
+      <button class="btn btn-amber" onclick="drawParallel(0.5)">Slope = ½</button>
+    </div>
+    <canvas id="parallelCanvas" style="width:100%;max-height:350px;border-radius:16px;border:2px solid var(--border);image-rendering:auto"></canvas>
+  </div>
+</section>
+
+<!-- EXERCISE PRACTICE -->
+<section class="section fade-in" style="background:linear-gradient(180deg,#f0f9ff,#ede9fe22);max-width:100%;padding:80px 40px">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+  <div class="section-header">
+    <div class="tag" style="background:#ede9fe;color:var(--violet)">Practice</div>
+    <h2>✏️ Solve It Yourself!</h2>
+    <p>Try these problems from the textbook with instant feedback!</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="simulator">
+      <h4>📏 Linear Polynomial: 5x − 3</h4>
+      <div class="sim-subtitle">Find the value at x = 0, −1, or 2</div>
+      <div class="practice-input">
+        <span style="font-weight:700">x =</span>
+        <input type="number" id="pracX" value="0" placeholder="x value">
+        <button class="btn btn-primary" onclick="checkLinear()">Check ✓</button>
+      </div>
+      <div id="pracResult1" style="background:#f8fafc;border-radius:12px;padding:14px;font-weight:700;min-height:50px;margin-top:8px;transition:all 0.3s">
+        Enter x and click Check!
+      </div>
+    </div>
+
+    <div class="simulator">
+      <h4>🔢 Find Two Numbers (Example 6)</h4>
+      <div class="sim-subtitle">Sum = 64, one is 10 more than the other</div>
+      <div style="background:#f0f9ff;border-radius:12px;padding:14px;margin-bottom:12px;font-size:0.9rem;line-height:1.6">
+        Let smaller number = x<br>
+        Larger = x + 10<br>
+        Equation: x + (x+10) = 64
+      </div>
+      <div class="practice-input">
+        <span style="font-weight:700">x =</span>
+        <input type="number" id="pracX2" placeholder="smaller number">
+        <button class="btn btn-success" onclick="checkNumbers()">Check ✓</button>
+      </div>
+      <div id="pracResult2" style="background:#f8fafc;border-radius:12px;padding:14px;font-weight:700;min-height:50px;margin-top:8px;transition:all 0.3s">
+        Find the smaller number!
+      </div>
+    </div>
+
+    <div class="simulator">
+      <h4>🏃 Rally Members (Ex 2.3 Q2)</h4>
+      <div class="sim-subtitle">120 members, 9 leave per hour</div>
+      <div class="range-group">
+        <label>Hours passed: <span id="rallyH">3</span></label>
+        <input type="range" min="0" max="13" value="3" id="rallySlider" oninput="calcRally()">
+      </div>
+      <div class="sim-result" style="background:linear-gradient(135deg,var(--coral),var(--amber))">
+        <div class="sim-val" id="rallyMembers">93</div>
+        <div class="sim-label">Members remaining = 120 − 9n</div>
+      </div>
+    </div>
+
+    <div class="simulator">
+      <h4>💰 Savings Tracker (Ex 2.3 Q1)</h4>
+      <div class="sim-subtitle">₹500 start + ₹150/month</div>
+      <div class="range-group">
+        <label>Month: <span id="savMonth">2</span></label>
+        <input type="range" min="1" max="24" value="2" id="savSlider" oninput="calcSavings()">
+      </div>
+      <div class="sim-result" style="background:linear-gradient(135deg,var(--mint),var(--sky))">
+        <div class="sim-val" id="savAmount">₹800</div>
+        <div class="sim-label">Total savings = 500 + 150n</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section fade-in" id="quiz">
+  <div class="section-header">
+    <div class="tag" style="background:#fef9c3;color:#d97706">Brain Challenge</div>
+    <h2>🎯 Quiz Time!</h2>
+    <p>Test your understanding of linear polynomials with these fun questions!</p>
+  </div>
+
+  <div class="quiz-card" id="quizSection">
+    <div class="quiz-bar"><div class="quiz-fill" id="quizFill" style="width:0%"></div></div>
+    <div id="quizContent"><div style="text-align:center;padding:20px;color:var(--subtext);font-size:1.1rem">⏳ Loading quiz questions…</div></div>
+    <div id="quizScore" style="display:none" class="score-badge"></div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section fade-in" id="summary" style="background:linear-gradient(180deg,#f8fafc,#e0f2fe);max-width:100%;padding:80px 40px">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+  <div class="section-header">
+    <div class="tag" style="background:#dcfce7;color:var(--mint)">Chapter Summary</div>
+    <h2>📋 What We Learned</h2>
+    <p>The key concepts from Chapter 2 — all in one place!</p>
+  </div>
+
+  <div class="card" style="margin-bottom:32px">
+    <div class="summary-item">
+      <div class="num" style="background:var(--sky)">1</div>
+      <div>
+        <strong>Algebraic Expression</strong>
+        <p>Combines numbers, variables, and operations. E.g., 2x² + 5xy − 3y². Parts are terms; numbers multiplying variables are coefficients.</p>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="num" style="background:var(--violet)">2</div>
+      <div>
+        <strong>Univariate Polynomial</strong>
+        <p>Algebraic expressions in ONE variable. The highest power is the DEGREE. Examples: x² + 5x + 3 (degree 2), 3y³ − 4y² + 5 (degree 3).</p>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="num" style="background:var(--mint)">3</div>
+      <div>
+        <strong>Linear Polynomial</strong>
+        <p>Polynomial of DEGREE 1. The variable appears with power 1 only. E.g., 2x + 3, 5 − 4y. These graph as straight lines!</p>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="num" style="background:var(--amber)">4</div>
+      <div>
+        <strong>Linear Pattern</strong>
+        <p>A sequence where consecutive terms differ by the SAME constant. E.g., 1, 3, 5, 7, 9,… (difference always 2). The nth term is a linear expression.</p>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="num" style="background:var(--coral)">5</div>
+      <div>
+        <strong>Linear Growth & Decay</strong>
+        <p><strong>Growth:</strong> Increases by constant amount — positive slope. <strong>Decay:</strong> Decreases by constant amount — negative slope.</p>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="num" style="background:var(--indigo)">6</div>
+      <div>
+        <strong>y = ax + b — The Line Equation</strong>
+        <p><strong>a = slope</strong> (steepness, rate of change) | <strong>b = y-intercept</strong> (where line crosses y-axis). Equal slopes → parallel lines!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Reference Table -->
+  <div class="card">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:16px">📑 Quick Reference: Polynomial Types</h3>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Degree</th><th>Example</th><th>Graph Shape</th><th>Real Life</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span style="color:var(--amber);font-weight:700">Constant</span></td><td>0</td><td class="mono">8</td><td>Horizontal line</td><td>Fixed price</td></tr>
+        <tr><td><span style="color:var(--mint);font-weight:700">Linear</span></td><td>1</td><td class="mono">3z + 7</td><td>Straight line ↗</td><td>Taxi fare, bills</td></tr>
+        <tr><td><span style="color:var(--violet);font-weight:700">Quadratic</span></td><td>2</td><td class="mono">x² + 5x + 1</td><td>Parabola ∪</td><td>Projectile path</td></tr>
+        <tr><td><span style="color:var(--coral);font-weight:700">Cubic</span></td><td>3</td><td class="mono">5y³ + y² − 1</td><td>S-curve</td><td>Volume formulas</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ganita Manjari 📐</div>
+  <p>Chapter 2: Introduction to Linear Polynomials • Grade 9 Part I</p>
+  <p style="margin-top:8px;font-size:0.85rem">Made with ❤️ for curious learners everywhere!</p>
+</footer>
+
+<script>
+// ===== SCROLL ANIMATION =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== NAV ACTIVE =====
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 200) current = s.id; });
+  document.querySelectorAll('.nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+  });
+});
+
+// ===== TERM HOVER =====
+function showTermInfo(el) {
+  document.getElementById('termInfo').textContent = el.dataset.info;
+  el.style.background = '#bae6fd';
+}
+function hideTermInfo() {
+  document.getElementById('termInfo').textContent = '👆 Hover over any part of the expression!';
+  document.querySelectorAll('.term-hover').forEach(e => e.style.background = '');
+}
+
+// ===== DEGREE REVEAL =====
+function revealDegree(card, deg) {
+  const ans = card.querySelector('.deg-answer');
+  const hint = card.querySelector('.deg-hint');
+  ans.style.display = 'block';
+  hint.style.display = 'none';
+  card.style.transform = 'scale(1.05)';
+  setTimeout(() => card.style.transform = '', 300);
+}
+
+// ===== POLYNOMIAL EVALUATOR =====
+let currentPolyType = 'linear';
+const polyDefs = {
+  linear: { formula: '2x + 3', fn: x => 2*x+3, display: 'p(x) = 2x + 3' },
+  quadratic: { formula: 'x² + 5x + 1', fn: x => x*x+5*x+1, display: 'p(x) = x² + 5x + 1' },
+  cubic: { formula: '5y³ + y² + 2y − 1', fn: x => 5*x*x*x+x*x+2*x-1, display: 'p(x) = 5x³ + x² + 2x − 1' },
+  custom: { formula: '3x − 7', fn: x => 3*x-7, display: 'p(x) = 3x − 7' }
+};
+function setPolyType(type) {
+  currentPolyType = type;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+type.replace('quadratic','quad')).classList.add('active');
+  document.getElementById('poly-display').textContent = polyDefs[type].display;
+  document.getElementById('machine-formula').textContent = polyDefs[type].formula;
+  evaluatePoly();
+}
+function evaluatePoly() {
+  const x = parseFloat(document.getElementById('xInput').value);
+  if(isNaN(x)) return;
+  const result = polyDefs[currentPolyType].fn(x);
+  document.getElementById('io-in').textContent = 'x = '+x;
+  document.getElementById('io-out').textContent = result;
+  document.getElementById('io-out').classList.add('highlight');
+  document.getElementById('evalResult').textContent = `p(${x}) = ${polyDefs[currentPolyType].formula.replace(/x/g,'('+x+')')} = ${result}`;
+  document.getElementById('evalResult').classList.add('show');
+  setTimeout(() => document.getElementById('io-out').classList.remove('highlight'), 1000);
+}
+
+// ===== SIMULATORS =====
+function calcRickshaw() {
+  const n = parseInt(document.getElementById('distSlider').value);
+  document.getElementById('distVal').textContent = n;
+  const fare = n <= 2 ? 25 : 25 + 15*(n-2);
+  document.getElementById('rickshawFare').textContent = '₹'+fare;
+}
+function calcBill() {
+  const gb = parseInt(document.getElementById('gbSlider').value);
+  document.getElementById('gbVal').textContent = gb;
+  document.getElementById('mobileBill').textContent = '₹'+(20*gb+150);
+}
+function calcPlant() {
+  const t = parseInt(document.getElementById('monthSlider').value);
+  document.getElementById('monthVal').textContent = t;
+  const h = (1.75 + 0.5*t).toFixed(2);
+  document.getElementById('plantHeight').textContent = h+' ft';
+  document.getElementById('plantFill').style.width = Math.min(100, (h/14)*100)+'%';
+}
+function calcMoney() {
+  const d = parseInt(document.getElementById('daySlider').value);
+  document.getElementById('dayVal').textContent = d;
+  const money = Math.max(0, 100-5*d);
+  document.getElementById('moneyLeft').textContent = '₹'+money;
+  document.getElementById('moneyFill').style.width = (money)+'%';
+}
+function calcJourney() {
+  const d = parseInt(document.getElementById('journeySlider').value);
+  document.getElementById('journeyDist').textContent = d;
+  const cost = 100 + 60*d;
+  document.getElementById('journeyResult').textContent = `Cost for ${d} km = ₹100 + 60×${d} = ₹${cost}`;
+  const grid = document.getElementById('journeyGrid');
+  grid.innerHTML = '';
+  for(let i=0;i<=d;i++) {
+    const c = 100+60*i;
+    const intensity = Math.min(1, i/20);
+    const div = document.createElement('div');
+    div.style.cssText = `background:rgba(99,102,241,${0.15+intensity*0.7});border-radius:10px;padding:8px;text-align:center;color:#fff;font-weight:700;font-size:0.8rem;transition:all 0.3s`;
+    div.innerHTML = `<div style="font-size:0.7rem;opacity:0.8">${i}km</div><div>₹${c}</div>`;
+    grid.appendChild(div);
+  }
+}
+calcJourney();
+
+// ===== STAGE PREDICTOR =====
+function calcStage() {
+  const n = parseInt(document.getElementById('stageSlider').value);
+  document.getElementById('stageN').textContent = n;
+  document.getElementById('stageTiles').textContent = 2*n-1;
+}
+
+// ===== RALLY + SAVINGS =====
+function calcRally() {
+  const h = parseInt(document.getElementById('rallySlider').value);
+  document.getElementById('rallyH').textContent = h;
+  document.getElementById('rallyMembers').textContent = Math.max(0,120-9*h);
+}
+function calcSavings() {
+  const n = parseInt(document.getElementById('savSlider').value);
+  document.getElementById('savMonth').textContent = n;
+  document.getElementById('savAmount').textContent = '₹'+(500+150*n);
+}
+
+// ===== PRACTICE =====
+function checkLinear() {
+  const x = parseFloat(document.getElementById('pracX').value);
+  const ans = 5*x-3;
+  const r = document.getElementById('pracResult1');
+  r.textContent = `5×(${x}) − 3 = ${5*x} − 3 = ${ans} ✓`;
+  r.style.background = '#dcfce7'; r.style.color = '#166534';
+}
+function checkNumbers() {
+  const x = parseFloat(document.getElementById('pracX2').value);
+  const r = document.getElementById('pracResult2');
+  if(x === 27) {
+    r.textContent = '🎉 Correct! Smaller = 27, Larger = 37. Sum = 64 ✓';
+    r.style.background = '#dcfce7'; r.style.color = '#166534';
+    launchConfetti();
+  } else if(!isNaN(x)) {
+    r.textContent = `x + (x+10) = ${x+x+10} ≠ 64. Try again! Hint: 2x+10=64 → 2x=54 → x=?`;
+    r.style.background = '#fff1f2'; r.style.color = '#9f1239';
+  }
+}
+
+// ===== TILE ANIMATION =====
+let tileTimeout;
+function clearTiles() {
+  clearTimeout(tileTimeout);
+  document.getElementById('tilesDisplay').innerHTML = '';
+  document.getElementById('tileFormula').textContent = 'Click Animate to see the pattern!';
+}
+function showTiles() {
+  clearTiles();
+  let stage = 1;
+  function addStage() {
+    if(stage > 7) return;
+    const container = document.getElementById('tilesDisplay');
+    const stageDiv = document.createElement('div');
+    stageDiv.className = 'stage-viz';
+    const count = 2*stage-1;
+    const mid = Math.ceil(count/2);
+    let html = '<div style="display:flex;gap:3px;justify-content:center;">';
+    for(let i=0;i<count;i++) {
+      const isNew = stage===1 ? true : i===0 || i===count-1;
+      html += `<div class="tile tile-new" style="background:hsl(${200+stage*20},70%,${60-stage*4}%);animation-delay:${i*0.05}s"></div>`;
+    }
+    html += '</div>';
+    html += `<div class="stage-label">Stage ${stage}<br>${count} tiles</div>`;
+    stageDiv.innerHTML = html;
+    container.appendChild(stageDiv);
+    document.getElementById('tileFormula').textContent = `Stage ${stage}: 2×${stage}−1 = ${count} tiles`;
+    stage++;
+    tileTimeout = setTimeout(addStage, 600);
+  }
+  addStage();
+}
+
+// ===== MATCHSTICK BUILDER =====
+function buildMatchsticks() {
+  const disp = document.getElementById('matchDisplay');
+  disp.innerHTML = '';
+  const counts = [6,11,16,21];
+  counts.forEach((c,i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'text-align:center;animation:fadeUp 0.5s ease '+i*0.3+'s both';
+    div.innerHTML = `<div style="background:${['#fef9c3','#dcfce7','#e0f2fe','#ede9fe'][i]};border-radius:12px;padding:12px 16px;margin-bottom:6px">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.5rem">${c}</div>
+      <div style="font-size:0.8rem;color:var(--subtext)">matches</div>
+    </div>
+    <div style="font-size:0.8rem;font-weight:700;color:var(--subtext)">Stage ${i+1}</div>`;
+    disp.appendChild(div);
+  });
+}
+
+// ===== HD CANVAS SETUP (HiDPI / Retina) =====
+function makeHDCanvas(canvas, cssW, cssH) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = cssW * dpr;
+  canvas.height = cssH * dpr;
+  canvas.style.width  = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return ctx;
+}
+
+// ===== GRAPH CANVAS =====
+const graphCanvas = document.getElementById('graphCanvas');
+const gCtx = makeHDCanvas(graphCanvas, 500, 400);
+let drawnLines = [];
+
+// Logical dimensions for drawing (CSS pixels, not physical)
+function getLogical(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  return { w: canvas.width / dpr, h: canvas.height / dpr };
+}
+
+function drawGrid(ctx, canvas) {
+  const { w, h } = getLogical(canvas);
+  const cx = w/2, cy = h/2;
+  const step = 40;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  for(let x=cx%step;x<w;x+=step) { ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke(); }
+  for(let y=cy%step;y<h;y+=step) { ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke(); }
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 11px Nunito'; ctx.textAlign = 'center';
+  for(let i=-5;i<=5;i++) {
+    if(i===0) continue;
+    ctx.fillText(i, cx+i*step, cy+15);
+    ctx.fillText(-i, cx-8, cy-i*step+4);
+  }
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 13px Nunito';
+  ctx.fillText('x', w-15, cy-8);
+  ctx.textAlign = 'left';
+  ctx.fillText('y', cx+8, 15);
+}
+
+function drawLine(ctx, canvas, a, b, color='#0ea5e9', label='') {
+  const { w, h } = getLogical(canvas);
+  const cx=w/2, cy=h/2, step=40;
+  ctx.strokeStyle = color; ctx.lineWidth = 3;
+  ctx.beginPath();
+  for(let px=0;px<w;px++) {
+    const x=(px-cx)/step, y=a*x+b;
+    const py=cy-y*step;
+    if(px===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+  if(label) {
+    const lx=w*0.75, ly=cy-(a*((lx-cx)/step)+b)*step;
+    ctx.fillStyle=color; ctx.font='bold 13px Nunito'; ctx.textAlign='left';
+    if(ly>10&&ly<h-10) ctx.fillText(label,lx+4,ly-6);
+  }
+  // Draw y-intercept dot
+  ctx.fillStyle=color; ctx.beginPath();
+  ctx.arc(cx, cy-b*step, 6, 0, Math.PI*2); ctx.fill();
+}
+
+function updateGraph() {
+  const a = parseFloat(document.getElementById('slopeSlider').value);
+  const b = parseFloat(document.getElementById('interceptSlider').value);
+  document.getElementById('slopeVal').textContent = a;
+  document.getElementById('interceptVal').textContent = b;
+  const eq = `y = ${a}x ${b>=0?'+':''} ${b}`;
+  document.getElementById('equationDisplay').textContent = eq;
+  document.getElementById('slopeChip').textContent = `Slope: ${a} ${Math.abs(a)>2?'(Very Steep)':Math.abs(a)>1?'(Steep)':Math.abs(a)===0?'(Flat)':'(Gentle)'} ${a>0?'↗':a<0?'↘':'→'}`;
+  document.getElementById('interceptChip').textContent = `Y-int: ${b}`;
+  document.getElementById('slopeInfo').innerHTML = a>0?'📈 <strong>Positive slope</strong> — Linear Growth!':a<0?'📉 <strong>Negative slope</strong> — Linear Decay!':'<strong>Zero slope</strong> — Horizontal line (Constant)!';
+  redrawGraph();
+}
+
+function redrawGraph() {
+  const a = parseFloat(document.getElementById('slopeSlider').value);
+  const b = parseFloat(document.getElementById('interceptSlider').value);
+  drawGrid(gCtx, graphCanvas);
+  drawnLines.forEach((l,i) => drawLine(gCtx,graphCanvas,l.a,l.b,l.color,l.label));
+  const colors = ['#0e8a8a','#1a7a8a','#148f8f','#0b6b7a','#0d5f6e'];
+  drawLine(gCtx, graphCanvas, a, b, colors[drawnLines.length%colors.length], `y=${a}x${b>=0?'+':''}${b}`);
+}
+
+function addLine() {
+  const a = parseFloat(document.getElementById('slopeSlider').value);
+  const b = parseFloat(document.getElementById('interceptSlider').value);
+  const colors = ['#0e8a8a','#1a7a8a','#148f8f','#0b6b7a','#0d5f6e'];
+  drawnLines.push({a,b,color:colors[drawnLines.length%colors.length],label:`y=${a}x${b>=0?'+':''}${b}`});
+  redrawGraph();
+}
+function clearLines() { drawnLines=[]; redrawGraph(); }
+
+updateGraph();
+
+// ===== PARALLEL CANVAS =====
+const pCanvas = document.getElementById('parallelCanvas');
+const pCtx = makeHDCanvas(pCanvas, 500, 350);
+
+function drawParallel(slope) {
+  drawGrid(pCtx, pCanvas);
+  const bs = [-3,0,3,6];
+  const colors = ['#0ea5e9','#10b981','#f43f5e','#8b5cf6'];
+  bs.forEach((b,i) => {
+    drawLine(pCtx,pCanvas,slope,b,colors[i],`y=${slope}x${b>=0?'+':''}${b}`);
+  });
+  const { w, h } = getLogical(pCanvas);
+  pCtx.fillStyle='#1e293b'; pCtx.font='bold 14px Nunito'; pCtx.textAlign='center';
+  pCtx.fillText(`All have slope = ${slope} → They are PARALLEL! `, w/2, h-10);
+}
+drawParallel(2);
+
+// ===== QUIZ =====
+const questions = [
+  { q:'What is the degree of the polynomial 4z − 3?', opts:['0','1','2','3'], ans:1, exp:'4z−3 has highest power 1, so degree = 1 (Linear polynomial!)' },
+  { q:'Which expression is a linear polynomial?', opts:['x² + 2x','3x + 5','x³ − 1','7'], ans:1, exp:'3x + 5 has degree 1 — it\'s a linear polynomial!' },
+  { q:'What is p(2) if p(x) = 5x − 3?', opts:['7','10','3','−3'], ans:0, exp:'p(2) = 5×2 − 3 = 10 − 3 = 7 ✓' },
+  { q:'A chess club charges ₹200 joining + ₹50/match. Cost for 5 matches?', opts:['₹400','₹450','₹500','₹250'], ans:1, exp:'200 + 50×5 = 200 + 250 = ₹450 ✓' },
+  { q:'In y = ax + b, what does "a" represent?', opts:['Y-intercept','X-intercept','Slope','Degree'], ans:2, exp:'In y = ax + b, "a" is the slope (steepness) and "b" is the y-intercept!' },
+  { q:'What is the y-intercept of y = 3x − 2?', opts:['3','2','-2','0'], ans:2, exp:'When x=0, y = 3(0) − 2 = −2. The y-intercept is −2!' },
+  { q:'Bela has ₹100 and spends ₹5/day. After how many days does she have ₹40?', opts:['8','10','12','15'], ans:2, exp:'100 − 5n = 40 → 5n = 60 → n = 12 days ✓' },
+  { q:'Which represents LINEAR GROWTH?', opts:['h = 3 − 0.5t','v = 10000 − 800t','P = 750 + 50t','none'], ans:2, exp:'P = 750 + 50t — population increases by 50 each year = Linear Growth!' },
+  { q:'Lines y = 2x+1 and y = 2x−3 are...', opts:['Identical','Perpendicular','Parallel','Intersecting'], ans:2, exp:'Same slope (2) but different y-intercepts → They are PARALLEL lines!' },
+  { q:'What is the coefficient of x² in x⁴ − 3x³ + 6x² − 2x + 7?', opts:['1','-3','6','-2'], ans:2, exp:'In x⁴ − 3x³ + 6x² − 2x + 7, the coefficient of x² is 6!' },
+];
+
+let qIdx = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  if(qIdx >= questions.length) {
+    const pct = Math.round(score/questions.length*100);
+    document.getElementById('quizContent').innerHTML = '';
+    document.getElementById('quizScore').style.display='block';
+    document.getElementById('quizScore').innerHTML = `
+      <div style="font-size:3rem">${pct>=80?'🏆':pct>=60?'⭐':'💪'}</div>
+      <div>Score: ${score}/${questions.length}</div>
+      <div style="font-size:1.2rem;opacity:0.9">${pct}%</div>
+      <div style="font-size:1rem;margin-top:8px">${pct>=80?'Excellent! You\'re a Polynomial Pro!':pct>=60?'Great job! Keep practicing!':'Keep going — practice makes perfect!'}</div>
+      <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top:16px">🔄 Try Again</button>`;
+    if(pct>=80) launchConfetti();
+    return;
+  }
+  const q = questions[qIdx];
+  answered = false;
+  document.getElementById('quizFill').style.width = (qIdx/questions.length*100)+'%';
+  document.getElementById('quizContent').innerHTML = `
+    <div class="quiz-q"><span class="qnum">Q${qIdx+1}.</span> ${q.q}</div>
+    <div class="quiz-opts" id="quizOpts">
+      ${q.opts.map((o,i) => `<button class="quiz-opt" onclick="selectOpt(this,${i})">${['A','B','C','D'][i]}. ${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <div class="quiz-nav">
+      <div class="quiz-progress">Question ${qIdx+1} of ${questions.length} | Score: ${score}</div>
+      <button class="btn btn-primary" onclick="nextQ()" id="nextBtn" style="display:none">Next →</button>
+    </div>`;
+}
+
+function selectOpt(el, idx) {
+  if(answered) return;
+  answered = true;
+  const q = questions[qIdx];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((o,i) => {
+    o.disabled = true;
+    if(i===q.ans) o.classList.add('correct');
+    else if(i===idx) o.classList.add('wrong');
+  });
+  const fb = document.getElementById('qFeedback');
+  if(idx === q.ans) {
+    score++;
+    fb.textContent = '✅ Correct! '+q.exp;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    fb.textContent = '❌ Not quite. '+q.exp;
+    fb.className = 'quiz-feedback show no';
+  }
+  document.getElementById('nextBtn').style.display='block';
+}
+
+function nextQ() { qIdx++; renderQuestion(); }
+function restartQuiz() { qIdx=0; score=0; answered=false; document.getElementById('quizScore').style.display='none'; renderQuestion(); }
+renderQuestion();
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const colors = ['#0e8a8a','#148f8f','#0d5f6e','#1a7a8a','#0b6b7a'];
+  for(let i=0;i<60;i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }, i*30);
+  }
+}
+
+// Initialize sliders
+calcRickshaw(); calcBill(); calcPlant(); calcMoney(); calcStage();
+</script>
+</body>
+</html>
